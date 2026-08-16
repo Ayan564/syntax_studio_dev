@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Code, Camera, Globe } from "lucide-react";
 
@@ -18,7 +19,7 @@ export default function AboutPage() {
   };
 
   return (
-    <main className="min-h-screen px-6 md:px-12 pt-8 md:pt-12 pb-16 md:pb-24 max-w-7xl mx-auto overflow-hidden">
+    <main className="min-h-screen px-6 md:px-12 pt-6 md:pt-10 pb-16 md:pb-24 max-w-7xl mx-auto overflow-hidden">
       {/* Page Header */}
       <motion.div
         initial="hidden"
@@ -68,14 +69,23 @@ export default function AboutPage() {
             </p>
           </div>
 
-          {/* Abstract Image Placeholder */}
-          <div className="aspect-square rounded-3xl bg-gradient-to-tr from-blue-500/15 via-indigo-500/10 to-purple-500/15 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center p-8 shadow-sm">
-            <div className="w-full h-full border border-blue-500/20 dark:border-blue-500/30 rounded-2xl flex items-center justify-center relative overflow-hidden bg-white/40 dark:bg-zinc-950/40">
-              <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-              <Camera
-                className="text-blue-500 dark:text-blue-400 w-20 h-20 z-10"
-                strokeWidth={1.5}
+          {/* Founder Portrait (Perfectly Centered Zoom) */}
+          <div className="aspect-square rounded-3xl p-3 border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/20 shadow-sm">
+            <div className="w-full h-full rounded-2xl relative overflow-hidden group bg-zinc-200 dark:bg-zinc-800">
+              <Image
+                src="/myimage.png"
+                alt="Founder of Syntax Studio"
+                fill
+                priority
+                /* 
+                  THE FIX: origin-[60%_75%]
+                  - 60% moves the camera slightly to the RIGHT.
+                  - 75% moves the camera DOWN to where your face actually is in the tall photo.
+                */
+                className="object-cover origin-[60%_75%] scale-[2.5] group-hover:scale-[2.6] transition-transform duration-700 ease-in-out"
+                sizes="(max-width: 768px) 100vw, 50vw"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
             </div>
           </div>
         </motion.div>

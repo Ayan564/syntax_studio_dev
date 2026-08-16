@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, ArrowRight } from "lucide-react";
+import { Mail, MapPin, ArrowRight } from "lucide-react";
+import { WhatsAppIcon } from "./whatsapp-icon";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -142,7 +143,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm font-medium text-emerald-600 dark:text-emerald-400 hover:underline"
                 >
-                  <MessageCircle size={16} /> Chat on WhatsApp{" "}
+                  <WhatsAppIcon size={16} /> Chat on WhatsApp{" "}
                   <ArrowRight size={14} />
                 </a>
               </li>

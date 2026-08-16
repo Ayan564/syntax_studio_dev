@@ -65,7 +65,7 @@ export function Navbar() {
             About
           </Link>
 
-          {/* Services Dropdown with Hover Bridge */}
+          {/* Services Dropdown */}
           <div
             className="relative py-2"
             onMouseEnter={handleMouseEnter}
@@ -109,7 +109,6 @@ export function Navbar() {
                         </div>
                       </div>
                     </Link>
-
                     <Link
                       href="/services/mobile-apps"
                       onClick={() => setDropdownOpen(false)}
@@ -127,7 +126,6 @@ export function Navbar() {
                         </div>
                       </div>
                     </Link>
-
                     <Link
                       href="/services/ui-ux-design"
                       onClick={() => setDropdownOpen(false)}
@@ -145,7 +143,6 @@ export function Navbar() {
                         </div>
                       </div>
                     </Link>
-
                     <Link
                       href="/services/machine-learning"
                       onClick={() => setDropdownOpen(false)}
@@ -163,7 +160,6 @@ export function Navbar() {
                         </div>
                       </div>
                     </Link>
-
                     <Link
                       href="/services/cloud-devops"
                       onClick={() => setDropdownOpen(false)}
@@ -181,7 +177,6 @@ export function Navbar() {
                         </div>
                       </div>
                     </Link>
-
                     <Link
                       href="/services/internal-tools"
                       onClick={() => setDropdownOpen(false)}
@@ -208,12 +203,34 @@ export function Navbar() {
           <Link
             href="/portfolio"
             className={`transition-colors ${
-              pathname === "/portfolio"
+              pathname.startsWith("/portfolio")
                 ? "text-blue-600 dark:text-blue-400 font-semibold"
                 : "text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
             }`}
           >
             Portfolio
+          </Link>
+
+          <Link
+            href="/pricing"
+            className={`transition-colors ${
+              pathname === "/pricing"
+                ? "text-blue-600 dark:text-blue-400 font-semibold"
+                : "text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+            }`}
+          >
+            Pricing
+          </Link>
+
+          <Link
+            href="/faq"
+            className={`transition-colors ${
+              pathname === "/faq"
+                ? "text-blue-600 dark:text-blue-400 font-semibold"
+                : "text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+            }`}
+          >
+            FAQ
           </Link>
 
           <Link

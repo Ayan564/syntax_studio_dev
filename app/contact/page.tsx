@@ -11,7 +11,7 @@ export default function ContactPage() {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // Simulate secure form dispatch
+    // Simulate network request
     setTimeout(() => {
       setLoading(false);
       setSubmitted(true);
@@ -19,31 +19,27 @@ export default function ContactPage() {
   };
 
   const fadeUp = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
   };
-
   const staggerContainer = {
     hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2 },
-    },
+    visible: { opacity: 1, transition: { staggerChildren: 0.15 } },
   };
 
   return (
-    <main className="min-h-screen px-6 md:px-12 py-16 md:py-24 max-w-7xl mx-auto overflow-hidden">
-      {/* Page Header */}
+    <main className="min-h-screen px-6 md:px-12 pt-2 md:pt-6 pb-16 md:pb-24 max-w-7xl mx-auto overflow-hidden">
+      {/* Page Header (Top gap reduced significantly) */}
       <motion.div
         initial="hidden"
         animate="visible"
         variants={fadeUp}
-        className="mb-16 mt-6"
+        className="mb-10"
       >
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-900 text-xs font-medium text-blue-600 dark:text-blue-400 mb-4">
           <span>Get in Touch</span>
         </div>
-        <h1 className="text-5xl font-bold tracking-tight mb-6 text-zinc-900 dark:text-white">
+        <h1 className="text-5xl font-bold tracking-tight mb-4 text-zinc-900 dark:text-white">
           Let's Talk
         </h1>
         <p className="text-xl text-zinc-600 dark:text-zinc-400 max-w-3xl leading-relaxed">
@@ -52,14 +48,13 @@ export default function ContactPage() {
         </p>
       </motion.div>
 
-      {/* Two-Column Grid */}
       <motion.div
         initial="hidden"
         animate="visible"
         variants={staggerContainer}
         className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start"
       >
-        {/* Left Column: Contact Info */}
+        {/* Left Column: Direct Contact Info */}
         <motion.div
           variants={fadeUp}
           className="space-y-8 bg-zinc-50/50 dark:bg-zinc-900/20 p-8 md:p-10 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm"
@@ -91,18 +86,13 @@ export default function ContactPage() {
                 Location
               </h4>
               <p className="text-zinc-600 dark:text-zinc-400 font-medium">
-                India
+                India (Delivering Globally)
               </p>
             </div>
           </div>
-
-          <div className="pt-6 border-t border-zinc-200 dark:border-zinc-800 text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
-            We typically respond to all client inquiries and project briefs
-            within 24 business hours.
-          </div>
         </motion.div>
 
-        {/* Right Column: Contact Form with Success Feedback */}
+        {/* Right Column: Contact Form */}
         <motion.div
           variants={fadeUp}
           className="bg-zinc-50/50 dark:bg-zinc-900/20 p-8 md:p-10 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm"
@@ -119,19 +109,12 @@ export default function ContactPage() {
                 Thank you for reaching out to Syntax Studio. We have received
                 your message and will get back to you within 24 hours.
               </p>
-              <button
-                onClick={() => setSubmitted(false)}
-                className="mt-4 px-6 py-3 text-sm font-semibold rounded-xl bg-zinc-200 dark:bg-zinc-800 text-zinc-900 dark:text-white hover:bg-zinc-300 dark:hover:bg-zinc-700 transition-colors"
-              >
-                Send Another Message
-              </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
               <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">
                 Send a Message
               </h3>
-
               <div>
                 <label
                   htmlFor="name"
@@ -147,7 +130,6 @@ export default function ContactPage() {
                   placeholder="John Doe"
                 />
               </div>
-
               <div>
                 <label
                   htmlFor="email"
@@ -163,7 +145,6 @@ export default function ContactPage() {
                   placeholder="john@example.com"
                 />
               </div>
-
               <div>
                 <label
                   htmlFor="message"
@@ -179,7 +160,6 @@ export default function ContactPage() {
                   placeholder="Tell us about your project or inquiry..."
                 ></textarea>
               </div>
-
               <button
                 type="submit"
                 disabled={loading}
@@ -191,7 +171,7 @@ export default function ContactPage() {
                   </>
                 ) : (
                   <>
-                    Send Message <Send size={18} strokeWidth={2} />
+                    <Send size={18} strokeWidth={2} /> Send Message
                   </>
                 )}
               </button>

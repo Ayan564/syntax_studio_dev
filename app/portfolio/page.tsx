@@ -25,13 +25,13 @@ export default function PortfolioPage() {
   };
 
   return (
-    <main className="min-h-screen px-6 md:px-12 pt-8 md:pt-12 pb-16 md:pb-24 max-w-7xl mx-auto overflow-hidden">
+    <main className="min-h-screen px-6 md:px-12 pt-6 md:pt-10 pb-16 md:pb-24 max-w-7xl mx-auto overflow-hidden">
       {/* Page Header */}
       <motion.div
         initial="hidden"
         animate="visible"
         variants={fadeUp}
-        className="mb-12"
+        className="mb-10"
       >
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-900 text-xs font-medium text-blue-600 dark:text-blue-400 mb-4">
           <span>Proven Track Record</span>

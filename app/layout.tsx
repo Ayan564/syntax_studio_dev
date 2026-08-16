@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "./components/theme-provider";
-import { Navbar } from "./components/navbar";
-import { Footer } from "./components/footer";
-import { WhatsAppButton } from "./components/whatsapp-button";
+import { ThemeProvider } from "../components/theme-provider";
+import { Navbar } from "../components/navbar";
+import { Footer } from "../components/footer";
+import { WhatsAppButton } from "../components/whatsapp-button";
 import { Analytics } from "@vercel/analytics/react";
 
 const inter = Inter({ subsets: ["latin"] });
