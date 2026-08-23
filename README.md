@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🔷 SynthetixStudio — Official Agency Website
 
-## Getting Started
+> A premium, high-performance portfolio and software agency platform engineered with Next.js, TypeScript, and Tailwind CSS.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white)
 
-```bash
+## 🚀 Overview
+
+The official website for **SynthetixStudio**, a software engineering and UI/UX design agency based in Kolkata, India. This application serves as a dynamic portfolio, service catalog, and client onboarding portal. It features seamless page transitions, interactive budgetary tools, and a dark/light mode optimized architecture.
+
+## ✨ Key Features
+
+- **Dynamic Case Studies & Services:** Utilizes Next.js App Router dynamic segments (`[slug]`) to automatically generate SEO-optimized pages for individual portfolio projects and service offerings.
+- **Interactive Budget Estimator:** A custom React component allowing potential clients to calculate live project estimates and forward their scope directly via WhatsApp.
+- **Serverless Contact Routing:** Integrated with Web3Forms to securely route client inquiries directly to `synthetixstudiodev@gmail.com` without a custom backend.
+- **Fluid Animations:** Powered by Framer Motion for scroll-linked animations, hover states, and smooth mobile menu interactions.
+- **System-Aware Theme:** Full Dark/Light mode support using `next-themes`, reacting instantly to the user's OS preferences.
+- **Bespoke Branding:** Custom-coded SVG geometric logo and unified iconography system via Lucide React.
+
+## 🛠️ Tech Stack
+
+- **Framework:** Next.js (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Animations:** Framer Motion
+- **Icons:** Lucide React
+- **Forms API:** Web3Forms
+- **Deployment:** Vercel (Recommended)
+
+## 📦 Getting Started
+
+### 1. Clone the repository
+
+\`\`\`bash
+git clone https://github.com/yourusername/synthetix-studio.git
+cd synthetix-studio
+\`\`\`
+
+### 2. Install dependencies
+
+\`\`\`bash
+npm install
+
+# or
+
+yarn install
+
+# or
+
+pnpm install
+\`\`\`
+
+### 3. Setup Environment Variables
+
+Create a `.env.local` file in the root directory and add your Web3Forms Access Key to enable the contact page functionality:
+\`\`\`env
+NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=your_web3forms_access_key_here
+\`\`\`
+
+### 4. Run the development server
+
+\`\`\`bash
 npm run dev
+
 # or
+
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+\`\`\`
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📂 Project Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+\`\`\`text
+├── app/
+│ ├── about/ # About page & founder story
+│ ├── contact/ # Contact form (Web3Forms integrated)
+│ ├── faq/ # Accordion FAQ section
+│ ├── portfolio/ # Portfolio grid overview
+│ │ └── [slug]/ # Dynamic case study generator
+│ ├── pricing/ # Interactive budget calculator
+│ ├── services/ # Services grid overview
+│ │ └── [slug]/ # Dynamic service detail generator
+│ ├── globals.css # Global Tailwind layers
+│ ├── layout.tsx # Root layout, metadata & providers
+│ └── page.tsx # Main hero & landing page
+├── components/
+│ ├── footer.tsx # Global footer
+│ ├── navbar.tsx # Responsive navigation & dropdowns
+│ ├── theme-provider.tsx # Dark mode context provider
+│ ├── theme-toggle.tsx # Dark/Light mode switch
+│ ├── whatsapp-button.tsx # Global floating CTA
+│ └── whatsapp-icon.tsx # Custom SVG asset
+├── public/
+│ ├── logo.svg # Primary brand mark & Favicon
+│ └── myimage.png # Founder portrait
+├── tailwind.config.ts # Tailwind theme configuration
+└── package.json # Project dependencies
+\`\`\`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🌐 Deployment
 
-## Learn More
+This project is optimized for deployment on [Vercel](https://vercel.com).
 
-To learn more about Next.js, take a look at the following resources:
+1. Push your code to a GitHub repository.
+2. Import the project into your Vercel dashboard.
+3. Add your `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` to the Vercel Environment Variables settings.
+4. Click **Deploy**.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📄 License & Copyright
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+© 2026 SynthetixStudio. All rights reserved.
+Designed and engineered by SynthetixStudio.
