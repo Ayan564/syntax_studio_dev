@@ -43,14 +43,17 @@ export default function ContactPage() {
         body: JSON.stringify({
           access_key: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY,
 
-          // These settings ensure it looks good and avoids spam filters
-          subject: `New Project Inquiry from ${formData.name}`,
-          from_name: "SynthetixStudio Portal",
+          // CRITICAL FIX: Setting a clean, uniform subject and verified sender
+          // prevents Google's spam filters from flagging the payload.
+          subject: `Website Inquiry: ${formData.name}`,
+          from_name: "SynthetixStudio Contact System",
+
+          // This keeps the user's email safe for you to reply to without triggering DMARC spam rules
           replyto: formData.email,
 
-          // Send the raw data neatly so Web3Forms can auto-format it into a table!
-          Name: formData.name,
-          Email: formData.email,
+          // Structured data fields
+          "Client Name": formData.name,
+          "Client Email": formData.email,
           Message: formData.message,
         }),
       });
