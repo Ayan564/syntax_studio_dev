@@ -4,9 +4,9 @@ import { use } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  Database,
   FileSpreadsheet,
-  BrainCircuit,
+  Briefcase,
+  BookLock,
   ArrowLeft,
   Rocket,
   Layers,
@@ -15,32 +15,8 @@ import {
 } from "lucide-react";
 
 const caseStudiesData: Record<string, any> = {
-  "ml-optimization": {
-    title: "Neural Network & Large Dataset Optimization",
-    category: "Machine Learning",
-    clientType: "Research & Data Intelligence",
-    timeline: "4 Weeks",
-    icon: Database,
-    color: "text-blue-500",
-    bg: "bg-blue-500/10",
-    overview:
-      "A comprehensive data engineering project focused on handling massive compressed datasets and training highly accurate neural networks.",
-    challenge:
-      "Processing over 84,000 raw data entries required significant memory management and data cleaning. The compressed nature of the dataset meant that traditional loading methods crashed the environment, requiring a highly optimized Google Colab pipeline.",
-    architecture:
-      "We utilized Python and Pandas for memory-efficient chunk reading. Once the data was cleaned and normalized, we designed a multi-layer Neural Network using TensorFlow/Keras, implementing dropout layers and early stopping to prevent overfitting.",
-    impact:
-      "The optimized pipeline successfully reduced data loading and preprocessing times by over 60%, allowing for rapid iteration on the Neural Network model which ultimately achieved a high degree of predictive accuracy.",
-    techStack: [
-      "Python",
-      "TensorFlow / Keras",
-      "Pandas & NumPy",
-      "Google Colab",
-      "Data Visualization",
-    ],
-  },
-  "attendance-system": {
-    title: "Automated Attendance & Reporting System",
+  "payroll-engine": {
+    title: "Automated Payroll & Attendance Engine",
     category: "Internal Enterprise Tool",
     clientType: "Corporate Operations",
     timeline: "6 Weeks",
@@ -48,13 +24,13 @@ const caseStudiesData: Record<string, any> = {
     color: "text-emerald-500",
     bg: "bg-emerald-500/10",
     overview:
-      "A bespoke full-stack internal application designed to completely eliminate manual spreadsheet entry for daily organizational tracking.",
+      "A bespoke full-stack internal application designed to completely eliminate manual spreadsheet entry for daily organizational tracking and payroll processing.",
     challenge:
-      "The client was losing hours every week manually compiling attendance data and scrubbing internal timestamps before sending reports to external stakeholders. They needed a centralized, secure dashboard that automated this entire workflow.",
+      "The client was losing hours every week manually compiling attendance data, tracking hours, and scrubbing internal timestamps before calculating payroll. They needed a centralized, secure dashboard that automated this entire workflow without human error.",
     architecture:
-      "Built with a modern web framework, the application features a secure role-based dashboard. The core innovation is the custom Excel generation script that intercepts the raw database query, automatically strips internal metadata, and formats the output into a pristine, client-facing spreadsheet.",
+      "Built with a modern web framework, the application features a secure role-based dashboard. The core innovation is the custom Excel generation script that intercepts the raw database query, automatically calculates payroll based on logged hours, strips internal metadata, and formats the output into pristine spreadsheets.",
     impact:
-      "This tool eliminated 100% of manual data scrubbing, saving the operations team approximately 15 hours per week. Data accuracy improved significantly, and external reporting became an instant, one-click process.",
+      "This tool eliminated manual data scrubbing, saving the operations team hours per week. Payroll accuracy hit 100%, and external reporting became an instant, one-click process.",
     techStack: [
       "Next.js & React",
       "Tailwind CSS",
@@ -63,36 +39,56 @@ const caseStudiesData: Record<string, any> = {
       "Secure Authentication",
     ],
   },
-  "algorithmic-rigor": {
-    title: "Algorithmic Rigor & Hackathon Prototyping",
-    category: "Core Engineering",
-    clientType: "Competitive Engineering",
-    timeline: "Ongoing / 24hr Sprints",
-    icon: BrainCircuit,
+  "subhamaity-associates": {
+    title: "Subhamaity Associates Web Platform",
+    category: "Corporate Platform",
+    clientType: "Financial & Tax Consulting",
+    timeline: "4 Weeks",
+    icon: Briefcase,
+    color: "text-blue-500",
+    bg: "bg-blue-500/10",
+    overview:
+      "A premium, high-performance digital presence designed for a renowned financial and tax consulting firm based in West Bengal, India.",
+    challenge:
+      "Subhamaity Associates needed a digital platform to attract high-value clients for GST registration, IT filing, and company registration. The site needed to act not just as a brochure, but as an interactive utility that built instant trust.",
+    architecture:
+      "Engineered using Next.js and Tailwind CSS for a blazing-fast, responsive experience. The site leverages a global configuration system for easy content updates. Key features include an interactive location map, comprehensive service detail pages with targeted FAQs, and a custom-built GST calculator to provide immediate value to visitors.",
+    impact:
+      "The platform elevated the firm's digital authority. The persistent WhatsApp contact integration combined with the utility of the GST calculator significantly increased inbound client lead generation and improved onboarding times.",
+    techStack: [
+      "Next.js",
+      "Tailwind CSS",
+      "Interactive Map Integration",
+      "Custom Logic Calculators",
+    ],
+  },
+  sanctuary: {
+    title: "Sanctuary: Private Diary App",
+    category: "Privacy App",
+    clientType: "Personal Software Tool",
+    timeline: "3 Weeks",
+    icon: BookLock,
     color: "text-purple-500",
     bg: "bg-purple-500/10",
     overview:
-      "A demonstration of deep computer science fundamentals, algorithm optimization, and the ability to ship software under extreme pressure.",
+      "A distraction-free, highly secure personal diary application focused entirely on intimate thought-processing, data privacy, and a pristine user interface.",
     challenge:
-      "Modern software requires writing code that is not just functional, but highly optimized for time and space complexity. Furthermore, translating these theoretical concepts into working applications during 24-hour hackathons tests true engineering endurance.",
+      "Modern note-taking apps are cluttered with features and lack true offline privacy guarantees. There was a need for a 'sanctuary'—a digital space solely dedicated to private thoughts, free from cloud-sync anxieties and UI distractions.",
     architecture:
-      "By systematically solving over 225 rigorous data structure problems (Arrays, Trees, Dynamic Programming, Graphs), we built a mental library of optimal design patterns. During hackathons, this allows us to skip the 'figuring it out' phase and jump straight into rapid Next.js/Python prototyping.",
+      "Designed with a strict 'content-first' philosophy. The UI strips away heavy navigation in favor of a clean, typography-focused writing environment. Data is handled with absolute privacy, ensuring entries remain secure and strictly personal.",
     impact:
-      "The direct result is a studio capable of writing incredibly clean, scalable backend logic. Applications built by Syntax Studio don't suffer from memory leaks or N^2 loop bottlenecks because the foundation is rooted in hardcore computer science principles.",
+      "Resulted in a profoundly serene writing experience. The architecture ensures that personal data remains entirely under the user's control, establishing a trusted daily habit for journaling and deep reflection.",
     techStack: [
-      "Advanced Data Structures",
-      "Dynamic Programming",
-      "Rapid Full-Stack Prototyping",
-      "System Design",
-      "Git Workflow",
+      "React",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Secure Local Storage DB",
     ],
   },
 };
 
 interface PageProps {
-  params: Promise<{
-    slug: string;
-  }>;
+  params: Promise<{ slug: string }>;
 }
 
 export default function CaseStudyPage({ params }: PageProps) {
@@ -124,8 +120,7 @@ export default function CaseStudyPage({ params }: PageProps) {
   const IconComponent = study.icon;
 
   return (
-    <main className="min-h-screen px-6 md:px-12 py-16 md:py-24 max-w-7xl mx-auto overflow-hidden">
-      {/* Back Link */}
+    <main className="min-h-screen px-6 md:px-12 pt-6 md:pt-10 pb-16 md:pb-24 max-w-7xl mx-auto overflow-hidden">
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -139,7 +134,6 @@ export default function CaseStudyPage({ params }: PageProps) {
         </Link>
       </motion.div>
 
-      {/* Hero Header */}
       <motion.div
         initial="hidden"
         animate="visible"
@@ -160,13 +154,11 @@ export default function CaseStudyPage({ params }: PageProps) {
             {study.title}
           </h1>
         </div>
-
         <p className="text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed pt-2">
           {study.overview}
         </p>
       </motion.div>
 
-      {/* Quick Stats Bar */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -206,9 +198,7 @@ export default function CaseStudyPage({ params }: PageProps) {
         </div>
       </motion.div>
 
-      {/* Deep Dive Content */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
-        {/* Left Column: Narrative */}
         <div className="md:col-span-2 space-y-12">
           <motion.section
             initial={{ opacity: 0, y: 20 }}
@@ -227,7 +217,6 @@ export default function CaseStudyPage({ params }: PageProps) {
               {study.challenge}
             </p>
           </motion.section>
-
           <motion.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -245,7 +234,6 @@ export default function CaseStudyPage({ params }: PageProps) {
               {study.architecture}
             </p>
           </motion.section>
-
           <motion.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -265,7 +253,6 @@ export default function CaseStudyPage({ params }: PageProps) {
           </motion.section>
         </div>
 
-        {/* Right Column: CTA */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -286,7 +273,7 @@ export default function CaseStudyPage({ params }: PageProps) {
             workflow.
           </p>
           <a
-            href="https://wa.me/917501420460?text=Hi%20Syntax%20Studio,%20I%20saw%20your%20case%20studies%20and%20would%20like%20to%20discuss%20a%20similar%20project."
+            href="https://wa.me/917501420460?text=Hi%20SynthetixStudio,%20I%20saw%20your%20case%20studies%20and%20would%20like%20to%20discuss%20a%20similar%20project."
             target="_blank"
             rel="noopener noreferrer"
             className="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-medium py-4 rounded-xl transition-colors shadow-sm text-sm"

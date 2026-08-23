@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Mail, MapPin, ArrowRight } from "lucide-react";
 import { WhatsAppIcon } from "./whatsapp-icon";
 
@@ -8,19 +9,29 @@ export function Footer() {
   return (
     <footer className="border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/50 pt-16 pb-8 md:pt-24 md:pb-12 mt-12">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        {/* Top Grid Section */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          {/* Column 1: Brand */}
           <div className="space-y-6 lg:col-span-1">
+            {/* BRAND LOGO & TEXT IN FOOTER */}
             <Link
               href="/"
-              className="text-2xl font-bold tracking-tighter flex items-center gap-2"
+              className="text-2xl font-bold tracking-tighter flex items-center gap-3 group"
             >
-              <span>Syntax</span>
-              <span className="bg-black dark:bg-white text-white dark:text-black px-2 py-1 rounded-md text-lg transition-colors">
-                Studio
-              </span>
+              <div className="relative w-8 h-8 group-hover:scale-110 transition-transform duration-300">
+                <Image
+                  src="/logo.svg"
+                  alt="SynthetixStudio Logo"
+                  fill
+                  className="object-contain"
+                />
+              </div>
+              <div className="flex items-center gap-1">
+                <span>Synthetix</span>
+                <span className="bg-black dark:bg-white text-white dark:text-black px-2 py-1 rounded-md text-lg transition-colors">
+                  Studio
+                </span>
+              </div>
             </Link>
+
             <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed pr-4">
               Architecting scalable software, custom machine learning pipelines,
               and intelligent enterprise systems for forward-thinking
@@ -28,7 +39,6 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Column 2: Quick Links */}
           <div className="space-y-6">
             <h4 className="text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-wider">
               Company
@@ -69,7 +79,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Capabilities */}
           <div className="space-y-6">
             <h4 className="text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-wider">
               Capabilities
@@ -118,7 +127,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 4: Contact */}
           <div className="space-y-6">
             <h4 className="text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-wider">
               Get in Touch
@@ -127,18 +135,18 @@ export function Footer() {
               <li className="flex items-start gap-3">
                 <Mail size={18} className="text-zinc-400 mt-0.5 shrink-0" />
                 <span className="text-sm text-zinc-600 dark:text-zinc-400">
-                  syntaxstudiodev@gmail.com
+                  synthetixstudiodev@gmail.com
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="text-zinc-400 mt-0.5 shrink-0" />
                 <span className="text-sm text-zinc-600 dark:text-zinc-400">
-                  Based in India, delivering globally.
+                  Kolkata, India (Delivering Globally)
                 </span>
               </li>
               <li className="pt-2">
                 <a
-                  href="https://wa.me/917501420460?text=Hi%20Syntax%20Studio,%20I'd%20like%20to%20discuss%20a%20project."
+                  href="https://wa.me/917501420460?text=Hi%20SynthetixStudio,%20I'd%20like%20to%20discuss%20a%20project."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm font-medium text-emerald-600 dark:text-emerald-400 hover:underline"
@@ -151,10 +159,9 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright & Legal */}
         <div className="pt-8 border-t border-zinc-200 dark:border-zinc-800 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-zinc-500 dark:text-zinc-500">
-            © {currentYear} Syntax Studio. All rights reserved.
+            © {currentYear} SynthetixStudio. All rights reserved.
           </p>
           <div className="flex gap-6 text-xs text-zinc-500 dark:text-zinc-500">
             <span className="hover:text-zinc-900 dark:hover:text-white cursor-pointer transition-colors">

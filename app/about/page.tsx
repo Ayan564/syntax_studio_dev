@@ -9,18 +9,13 @@ export default function AboutPage() {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
   };
-
   const staggerContainer = {
     hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2 },
-    },
+    visible: { opacity: 1, transition: { staggerChildren: 0.2 } },
   };
 
   return (
     <main className="min-h-screen px-6 md:px-12 pt-6 md:pt-10 pb-16 md:pb-24 max-w-7xl mx-auto overflow-hidden">
-      {/* Page Header */}
       <motion.div
         initial="hidden"
         animate="visible"
@@ -31,7 +26,7 @@ export default function AboutPage() {
           <span>Our Story & Philosophy</span>
         </div>
         <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-6 text-zinc-900 dark:text-white">
-          About Syntax Studio
+          About Synthetix Studio
         </h1>
         <p className="text-xl text-zinc-600 dark:text-zinc-400 max-w-3xl leading-relaxed">
           Bridging the gap between complex algorithmic logic and elegant,
@@ -45,7 +40,6 @@ export default function AboutPage() {
         variants={staggerContainer}
         className="space-y-20"
       >
-        {/* The Story Section */}
         <motion.div
           variants={fadeUp}
           className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
@@ -55,10 +49,10 @@ export default function AboutPage() {
               The Engineering Mind
             </h2>
             <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-lg">
-              Based in India, Syntax Studio was founded on a commitment to
-              rigorous, scalable software architecture. Rooted in advanced
-              academic computer science, competitive hackathon prototyping, and
-              mastering complex data structures.
+              Based in Kolkata, India, Synthetix Studio was founded on a
+              commitment to rigorous, scalable software architecture. Rooted in
+              advanced academic computer science, competitive hackathon
+              prototyping, and mastering complex data structures.
             </p>
             <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-lg">
               Great software isn't just about backend algorithms. A lifelong
@@ -69,28 +63,31 @@ export default function AboutPage() {
             </p>
           </div>
 
-          {/* Founder Portrait (Perfectly Centered Zoom) */}
           <div className="aspect-square rounded-3xl p-3 border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/20 shadow-sm">
-            <div className="w-full h-full rounded-2xl relative overflow-hidden group bg-zinc-200 dark:bg-zinc-800">
+            <div className="w-full h-full rounded-2xl relative overflow-hidden group bg-zinc-200 dark:bg-zinc-800 cursor-default">
               <Image
                 src="/myimage.png"
-                alt="Founder of Syntax Studio"
+                alt="Founder of Synthetix Studio"
                 fill
                 priority
-                /* 
-                  THE FIX: origin-[60%_75%]
-                  - 60% moves the camera slightly to the RIGHT.
-                  - 75% moves the camera DOWN to where your face actually is in the tall photo.
-                */
                 className="object-cover origin-[60%_75%] scale-[2.5] group-hover:scale-[2.6] transition-transform duration-700 ease-in-out"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent pt-16 pb-6 px-6 flex flex-col items-center justify-end text-center z-10 pointer-events-none">
+                <h4 className="text-white font-bold text-xl tracking-tight mb-2">
+                  Founder & Software Engineer
+                </h4>
+                <div className="w-10 h-0.5 bg-blue-500 mx-auto mb-2 rounded-full"></div>
+                {/* Space added below in Synthetix Studio */}
+                <p className="text-zinc-300 text-[10px] uppercase tracking-widest font-medium">
+                  Synthetix Studio
+                </p>
+              </div>
             </div>
           </div>
         </motion.div>
 
-        {/* Core Pillars Grid */}
         <motion.div variants={fadeUp} className="space-y-8">
           <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-8">
             Our Core Pillars
@@ -109,7 +106,6 @@ export default function AboutPage() {
                 from day one.
               </p>
             </div>
-
             <div className="p-8 border border-zinc-200 dark:border-zinc-800 rounded-3xl bg-zinc-50/50 dark:bg-zinc-900/20 shadow-sm hover:border-pink-500/50 transition-colors">
               <div className="w-12 h-12 bg-pink-100 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 flex items-center justify-center rounded-2xl mb-6">
                 <Camera size={24} strokeWidth={2} />
@@ -123,7 +119,6 @@ export default function AboutPage() {
                 looks premium.
               </p>
             </div>
-
             <div className="p-8 border border-zinc-200 dark:border-zinc-800 rounded-3xl bg-zinc-50/50 dark:bg-zinc-900/20 shadow-sm hover:border-purple-500/50 transition-colors">
               <div className="w-12 h-12 bg-purple-100 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center rounded-2xl mb-6">
                 <Globe size={24} strokeWidth={2} />
@@ -132,9 +127,9 @@ export default function AboutPage() {
                 Global Standards
               </h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
-                Operating out of India but building for the world. We utilize
-                modern stacks like Next.js and Python to deliver absolute
-                world-class performance.
+                Operating out of Kolkata, India but building for the world. We
+                utilize modern stacks like Next.js and Python to deliver
+                absolute world-class performance.
               </p>
             </div>
           </div>

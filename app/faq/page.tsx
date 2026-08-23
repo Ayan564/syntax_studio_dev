@@ -6,13 +6,12 @@ import { ChevronDown, MessageCircle } from "lucide-react";
 import { WhatsAppIcon } from "../../components/whatsapp-icon";
 
 export default function FAQPage() {
-  const [openFaq, setOpenFaq] = useState<number | null>(0); // Keeps the first one open by default
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const fadeUp = {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
   };
-
   const staggerContainer = {
     hidden: { opacity: 0 },
     visible: { opacity: 1, transition: { staggerChildren: 0.15 } },
@@ -53,7 +52,6 @@ export default function FAQPage() {
 
   return (
     <main className="min-h-screen px-6 md:px-12 pt-6 md:pt-10 pb-16 md:pb-24 max-w-4xl mx-auto overflow-hidden">
-      {/* Page Header */}
       <motion.div
         initial="hidden"
         animate="visible"
@@ -72,7 +70,6 @@ export default function FAQPage() {
         </p>
       </motion.div>
 
-      {/* FAQ Accordion */}
       <motion.div
         initial="hidden"
         animate="visible"
@@ -104,7 +101,6 @@ export default function FAQPage() {
         ))}
       </motion.div>
 
-      {/* Still have questions CTA */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -119,7 +115,7 @@ export default function FAQPage() {
           </p>
         </div>
         <a
-          href="https://wa.me/917501420460?text=Hi%20Syntax%20Studio,%20I%20have%20a%20question%20about%20your%20services."
+          href="https://wa.me/917501420460?text=Hi%20SynthetixStudio,%20I%20have%20a%20question%20about%20your%20services."
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-medium px-6 py-3.5 rounded-xl transition-colors shadow-sm shrink-0"

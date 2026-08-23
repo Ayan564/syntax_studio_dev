@@ -40,7 +40,6 @@ export default function Home() {
 
   return (
     <main className="min-h-screen pt-12 pb-16 md:pb-24 overflow-hidden">
-      {/* Epic Centered Hero Section */}
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <motion.section
           initial="hidden"
@@ -53,7 +52,7 @@ export default function Home() {
             className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-900 text-xs font-medium text-blue-600 dark:text-blue-400"
           >
             <Sparkles size={14} className="text-blue-500" />
-            <span>Syntax Studio — Engineering Digital Excellence</span>
+            <span>SynthetixStudio — Engineering Digital Excellence</span>
           </motion.div>
 
           <motion.h1
@@ -95,7 +94,6 @@ export default function Home() {
         </motion.section>
       </div>
 
-      {/* Infinite Tech Marquee */}
       <div className="w-full border-y border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/10 py-8 mb-20 overflow-hidden relative">
         <div className="absolute left-0 inset-y-0 w-24 bg-gradient-to-r from-white dark:from-zinc-950 to-transparent z-10 pointer-events-none"></div>
         <div className="absolute right-0 inset-y-0 w-24 bg-gradient-to-l from-white dark:from-zinc-950 to-transparent z-10 pointer-events-none"></div>
@@ -118,7 +116,6 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Relocated: Live System Status Terminal */}
       <div className="max-w-4xl mx-auto px-6 md:px-12 mb-24">
         <motion.div
           initial="hidden"
@@ -133,11 +130,11 @@ export default function Home() {
               <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
               <div className="w-3 h-3 rounded-full bg-green-500"></div>
               <span className="text-zinc-500 ml-2 font-sans text-xs">
-                syntax-studio ~ live-status
+                synthetixstudio ~ live-status
               </span>
             </div>
             <div className="space-y-3 text-emerald-400">
-              <p className="text-zinc-500">$ syntax-studio --status</p>
+              <p className="text-zinc-500">$ synthetixstudio --status</p>
               <p className="text-white">
                 &gt; Studio State:{" "}
                 <span className="text-emerald-400 font-semibold">
@@ -159,7 +156,6 @@ export default function Home() {
         </motion.div>
       </div>
 
-      {/* The Syntax Methodology */}
       <div className="max-w-7xl mx-auto px-6 md:px-12 mb-24">
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-900 text-xs font-medium text-indigo-600 dark:text-indigo-400">
@@ -204,7 +200,6 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Bento Grid Section (Services Highlights) */}
       <div className="max-w-7xl mx-auto px-6 md:px-12 mb-24">
         <motion.section
           initial="hidden"
@@ -260,7 +255,6 @@ export default function Home() {
         </motion.section>
       </div>
 
-      {/* Bottom CTA Banner */}
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-3xl p-8 md:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
           <div className="space-y-3 text-center md:text-left">
@@ -273,7 +267,7 @@ export default function Home() {
             </p>
           </div>
           <a
-            href="https://wa.me/917501420460?text=Hi%20Syntax%20Studio,%20I'd%20like%20to%20discuss%20a%20project."
+            href="https://wa.me/917501420460?text=Hi%20SynthetixStudio,%20I'd%20like%20to%20discuss%20a%20project."
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-medium px-8 py-4 rounded-2xl transition-colors shadow-lg shrink-0 text-sm"

@@ -12,7 +12,7 @@ export function WhatsAppButton() {
       className="fixed bottom-6 right-6 z-50"
     >
       <a
-        href="https://wa.me/917501420460?text=Hi%20Syntax%20Studio,%20I'd%20like%20to%20chat%20about%20a%20project."
+        href="https://wa.me/917501420460?text=Hi%20SynthetixStudio,%20I'd%20like%20to%20chat%20about%20a%20project."
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
@@ -20,7 +20,6 @@ export function WhatsAppButton() {
       >
         <WhatsAppIcon size={28} />
 
-        {/* Tooltip */}
         <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-zinc-900 dark:bg-white text-white dark:text-black text-xs font-medium rounded-xl shadow-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
           Chat on WhatsApp
         </span>

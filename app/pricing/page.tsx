@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import { WhatsAppIcon } from "../../components/whatsapp-icon";
 
-// --- Pricing Data Configuration ---
 const calculatorCategories = [
   {
     id: "platform",
@@ -71,7 +70,6 @@ const calculatorCategories = [
   },
 ];
 
-// Existing fixed packages for quick reference
 const pricingTiers = [
   {
     name: "MVP / Starter",
@@ -87,7 +85,7 @@ const pricingTiers = [
     buttonColor:
       "bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-black",
     whatsappText:
-      "Hi%20Syntax%20Studio,%20I'm%20interested%20in%20the%20MVP/Starter%20Package.",
+      "Hi%20SynthetixStudio,%20I'm%20interested%20in%20the%20MVP/Starter%20Package.",
   },
   {
     name: "Growth / Full-Stack",
@@ -102,7 +100,7 @@ const pricingTiers = [
     color: "text-emerald-500",
     buttonColor: "bg-emerald-500 hover:bg-emerald-600 text-white",
     whatsappText:
-      "Hi%20Syntax%20Studio,%20I'm%20interested%20in%20the%20Growth/Full-Stack%20Package.",
+      "Hi%20SynthetixStudio,%20I'm%20interested%20in%20the%20Growth/Full-Stack%20Package.",
     highlight: true,
   },
   {
@@ -119,7 +117,7 @@ const pricingTiers = [
     buttonColor:
       "bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-black",
     whatsappText:
-      "Hi%20Syntax%20Studio,%20I'm%20interested%20in%20an%20Enterprise/ML%20custom%20solution.",
+      "Hi%20SynthetixStudio,%20I'm%20interested%20in%20an%20Enterprise/ML%20custom%20solution.",
   },
 ];
 
@@ -129,12 +127,8 @@ export default function PricingPage() {
   >({});
 
   const toggleOption = (id: string) => {
-    setSelectedOptions((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
+    setSelectedOptions((prev) => ({ ...prev, [id]: !prev[id] }));
   };
-
   const formatINR = (amount: number) => {
     return new Intl.NumberFormat("en-IN", {
       style: "currency",
@@ -142,7 +136,6 @@ export default function PricingPage() {
       maximumFractionDigits: 0,
     }).format(amount);
   };
-
   const getSelectedItems = () => {
     return calculatorCategories
       .flatMap((c) => c.options)
@@ -154,10 +147,9 @@ export default function PricingPage() {
 
   const generateWhatsAppLink = () => {
     if (selectedItems.length === 0)
-      return "https://wa.me/917501420460?text=Hi%20Syntax%20Studio,%20I'd%20like%20to%20discuss%20a%20project.";
-
+      return "https://wa.me/917501420460?text=Hi%20SynthetixStudio,%20I'd%20like%20to%20discuss%20a%20project.";
     const itemsText = selectedItems.map((i) => i.label).join(", ");
-    const text = `Hi Syntax Studio, I used your Budget Calculator.\n\n*Required Scope:*\n${itemsText}\n\n*Estimated Budget:* ${formatINR(totalPrice)}\n\nCan we discuss the technical details?`;
+    const text = `Hi SynthetixStudio, I used your Budget Calculator.\n\n*Required Scope:*\n${itemsText}\n\n*Estimated Budget:* ${formatINR(totalPrice)}\n\nCan we discuss the technical details?`;
     return `https://wa.me/917501420460?text=${encodeURIComponent(text)}`;
   };
 
@@ -172,7 +164,6 @@ export default function PricingPage() {
 
   return (
     <main className="min-h-screen px-6 md:px-12 pt-6 md:pt-10 pb-16 md:pb-24 max-w-7xl mx-auto overflow-hidden">
-      {/* Page Header */}
       <motion.div
         initial="hidden"
         animate="visible"
@@ -192,9 +183,7 @@ export default function PricingPage() {
         </p>
       </motion.div>
 
-      {/* Interactive Calculator Section */}
       <div className="flex flex-col lg:flex-row gap-12 mb-32 items-start relative">
-        {/* Left Side: Options Checklist */}
         <div className="w-full lg:w-2/3 space-y-12">
           {calculatorCategories.map((category, catIdx) => (
             <motion.div
@@ -218,11 +207,7 @@ export default function PricingPage() {
                     <div
                       key={opt.id}
                       onClick={() => toggleOption(opt.id)}
-                      className={`p-5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between h-full ${
-                        isSelected
-                          ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-500/10 shadow-[0_0_20px_-10px_rgba(16,185,129,0.3)]"
-                          : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 hover:border-blue-400/50 shadow-sm"
-                      }`}
+                      className={`p-5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between h-full ${isSelected ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-500/10 shadow-[0_0_20px_-10px_rgba(16,185,129,0.3)]" : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 hover:border-blue-400/50 shadow-sm"}`}
                     >
                       <div className="flex items-start justify-between gap-4 mb-4">
                         <span
@@ -231,11 +216,7 @@ export default function PricingPage() {
                           {opt.label}
                         </span>
                         <div
-                          className={`shrink-0 w-6 h-6 rounded-full flex items-center justify-center border transition-colors ${
-                            isSelected
-                              ? "bg-emerald-500 border-emerald-500 text-white"
-                              : "border-zinc-300 dark:border-zinc-700 text-transparent"
-                          }`}
+                          className={`shrink-0 w-6 h-6 rounded-full flex items-center justify-center border transition-colors ${isSelected ? "bg-emerald-500 border-emerald-500 text-white" : "border-zinc-300 dark:border-zinc-700 text-transparent"}`}
                         >
                           {isSelected ? (
                             <Check size={14} strokeWidth={3} />
@@ -257,7 +238,6 @@ export default function PricingPage() {
           ))}
         </div>
 
-        {/* Right Side: Sticky Live Receipt */}
         <div className="w-full lg:w-1/3 sticky top-28">
           <div className="bg-zinc-50/50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 md:p-8 shadow-xl">
             <div className="flex items-center gap-3 mb-6 pb-6 border-b border-zinc-200 dark:border-zinc-800">
@@ -271,7 +251,6 @@ export default function PricingPage() {
                 <p className="text-xs text-zinc-500">Live Cost Calculation</p>
               </div>
             </div>
-
             <div className="space-y-4 mb-8 min-h-[150px]">
               {selectedItems.length === 0 ? (
                 <div className="h-full flex items-center justify-center text-sm text-zinc-400 dark:text-zinc-500 italic text-center py-8">
@@ -294,7 +273,6 @@ export default function PricingPage() {
                 ))
               )}
             </div>
-
             <div className="pt-6 border-t border-dashed border-zinc-300 dark:border-zinc-700 mb-8">
               <div className="flex items-end justify-between">
                 <span className="text-zinc-600 dark:text-zinc-400 font-medium">
@@ -310,18 +288,13 @@ export default function PricingPage() {
                 consultation.
               </p>
             </div>
-
             <a
               href={generateWhatsAppLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className={`w-full flex items-center justify-center gap-2 font-medium py-4 rounded-xl transition-colors shadow-sm text-sm ${
-                totalPrice > 0
-                  ? "bg-emerald-500 hover:bg-emerald-600 text-white"
-                  : "bg-zinc-200 dark:bg-zinc-800 text-zinc-400 cursor-not-allowed pointer-events-none"
-              }`}
+              className={`w-full flex items-center justify-center gap-2 font-medium py-4 rounded-xl transition-colors shadow-sm text-sm ${totalPrice > 0 ? "bg-emerald-500 hover:bg-emerald-600 text-white" : "bg-zinc-200 dark:bg-zinc-800 text-zinc-400 cursor-not-allowed pointer-events-none"}`}
             >
-              <WhatsAppIcon size={18} />
+              <WhatsAppIcon size={18} />{" "}
               {totalPrice > 0
                 ? "Lock in Scope via WhatsApp"
                 : "Select Features to Continue"}
@@ -330,7 +303,6 @@ export default function PricingPage() {
         </div>
       </div>
 
-      {/* Standard Pre-Packaged Tiers (Alternative) */}
       <div className="max-w-7xl mx-auto border-t border-zinc-200 dark:border-zinc-800 pt-20">
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
           <h2 className="text-3xl font-bold text-zinc-900 dark:text-white">
@@ -340,7 +312,6 @@ export default function PricingPage() {
             We also offer pre-scoped tiers for rapid development.
           </p>
         </div>
-
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -352,11 +323,7 @@ export default function PricingPage() {
             <motion.div
               variants={fadeUp}
               key={idx}
-              className={`relative p-8 rounded-3xl flex flex-col h-full shadow-sm ${
-                tier.highlight
-                  ? "border-2 border-emerald-500 lg:scale-105 shadow-[0_0_30px_-15px_rgba(16,185,129,0.3)] z-10 bg-white dark:bg-zinc-950"
-                  : "border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/20"
-              }`}
+              className={`relative p-8 rounded-3xl flex flex-col h-full shadow-sm ${tier.highlight ? "border-2 border-emerald-500 lg:scale-105 shadow-[0_0_30px_-15px_rgba(16,185,129,0.3)] z-10 bg-white dark:bg-zinc-950" : "border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/20"}`}
             >
               <div className="mb-6">
                 <h3 className={`text-lg font-bold ${tier.color} mb-1`}>
@@ -366,7 +333,6 @@ export default function PricingPage() {
                   {tier.price}
                 </div>
               </div>
-
               <div className="flex-grow space-y-3 mb-8">
                 {tier.features.map((feature, i) => (
                   <div key={i} className="flex items-start gap-2">
@@ -380,7 +346,6 @@ export default function PricingPage() {
                   </div>
                 ))}
               </div>
-
               <a
                 href={`https://wa.me/917501420460?text=${tier.whatsappText}`}
                 target="_blank"

@@ -10,148 +10,194 @@ import {
   Network,
   Cloud,
   LayoutDashboard,
-  CheckCircle2,
-  MessageCircle,
+  LayoutTemplate,
+  FileCode,
   ArrowLeft,
+  CheckCircle2,
 } from "lucide-react";
+import { WhatsAppIcon } from "../../../components/whatsapp-icon";
 
-// Database of all service details
-const servicesData: Record<
-  string,
-  {
-    title: string;
-    category: string;
-    icon: any;
-    color: string;
-    bg: string;
-    description: string;
-    features: string[];
-    whatsappText: string;
-  }
-> = {
+const servicesData: Record<string, any> = {
   "web-development": {
-    title: "Full-Stack Web Development",
-    category: "Web Engineering",
+    title: "Full-Stack Web Engineering",
     icon: Code2,
     color: "text-blue-500",
     bg: "bg-blue-500/10",
+    borderColor: "border-blue-200 dark:border-blue-900",
     description:
-      "Custom, high-performance web applications built on modern frameworks like Next.js, React, and TypeScript. We focus on server-side rendering for superior SEO, lightning-fast load times, and dynamic user interfaces.",
+      "Custom, lightning-fast web applications built on Next.js, React, and TypeScript. Optimized for superior SEO, speed, and seamless cross-device experiences.",
     features: [
-      "Next.js & React Architecture",
-      "Server-Side Rendering (SSR) & Static Generation",
-      "High-Performance Tailwind CSS Styling",
-      "Secure REST & GraphQL API Integration",
-      "Optimized Core Web Vitals & SEO",
+      "Custom Next.js & React Architecture",
+      "Secure API Development & Integration",
+      "Database Design (SQL & NoSQL)",
+      "State Management & Complex Routing",
+      "Pixel-Perfect Responsive Design",
+      "Advanced SEO & Performance Optimization",
     ],
-    whatsappText:
-      "Hi%20Syntax%20Studio,%20I'm%20interested%20in%20Full-Stack%20Web%20Development.",
+    tech: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Prisma",
+    ],
   },
   "mobile-apps": {
     title: "Mobile App Development",
-    category: "Mobile Engineering",
     icon: Smartphone,
     color: "text-indigo-500",
     bg: "bg-indigo-500/10",
+    borderColor: "border-indigo-200 dark:border-indigo-900",
     description:
-      "Cross-platform mobile applications engineered for iOS and Android. Delivering native-like fluidity, offline capabilities, and robust performance from a single codebase.",
+      "Cross-platform mobile applications engineered for iOS and Android with native fluidity and exceptional user experiences.",
     features: [
-      "Cross-Platform Architecture",
-      "Native UI/UX Polish & Fluid Animations",
-      "Robust State Management & API Syncing",
-      "Offline Storage & Local Caching",
-      "App Store & Google Play Deployment Support",
+      "Cross-Platform Codebases",
+      "Native-Like Performance",
+      "Push Notifications & Deep Linking",
+      "Offline Mode Capabilities",
+      "App Store & Play Store Deployment",
+      "Secure Backend Integration",
     ],
-    whatsappText:
-      "Hi%20Syntax%20Studio,%20I'm%20interested%20in%20Mobile%20App%20Development.",
+    tech: ["React Native", "Expo", "TypeScript", "Firebase", "Node.js"],
+  },
+  "landing-pages": {
+    title: "Landing Page Creation",
+    icon: LayoutTemplate,
+    color: "text-rose-500",
+    bg: "bg-rose-500/10",
+    borderColor: "border-rose-200 dark:border-rose-900",
+    description:
+      "High-converting, visually stunning single-page websites designed specifically to launch your product, capture leads, or drive marketing campaigns.",
+    features: [
+      "High-Conversion Layouts",
+      "Engaging Micro-Interactions",
+      "Lead Generation Forms",
+      "CRM & Email Marketing Integration",
+      "Sub-Second Load Times",
+      "A/B Testing Ready Structures",
+    ],
+    tech: ["Next.js", "Framer Motion", "Tailwind CSS", "Vercel", "SendGrid"],
+  },
+  "static-websites": {
+    title: "Static Website Creation",
+    icon: FileCode,
+    color: "text-cyan-500",
+    bg: "bg-cyan-500/10",
+    borderColor: "border-cyan-200 dark:border-cyan-900",
+    description:
+      "Blazing fast, highly secure static sites ideal for portfolios, corporate blogs, and technical documentation.",
+    features: [
+      "Unmatched Loading Speeds",
+      "Zero Database Vulnerabilities",
+      "Global CDN Distribution",
+      "Markdown & CMS Integration",
+      "Perfect Core Web Vitals",
+      "Cost-Effective Hosting",
+    ],
+    tech: [
+      "Next.js (Static Export)",
+      "MDX",
+      "Tailwind CSS",
+      "GitHub Pages / Vercel",
+    ],
   },
   "ui-ux-design": {
     title: "UI/UX & Brand Design",
-    category: "Design & Product",
     icon: Palette,
     color: "text-pink-500",
     bg: "bg-pink-500/10",
+    borderColor: "border-pink-200 dark:border-pink-900",
     description:
-      "Translating complex workflows into intuitive, beautiful digital interfaces. We combine rigorous visual clarity and composition principles to deliver memorable brand identities.",
+      "Translating complex workflows into intuitive, high-converting visual interfaces. We design systems that users love to interact with.",
     features: [
-      "Wireframing & Interactive Prototyping",
-      "Custom Design Systems & Component Libraries",
-      "User Journey Mapping & Usability Optimization",
-      "Brand Identity, Logos & Visual Aesthetics",
-      "Developer-Ready Figma Assets",
+      "User Journey Mapping",
+      "High-Fidelity Wireframing",
+      "Interactive Prototypes",
+      "Design System Creation",
+      "Brand Identity & Typography",
+      "Developer-Ready Figma Handoff",
     ],
-    whatsappText:
-      "Hi%20Syntax%20Studio,%20I'm%20interested%20in%20UI/UX%20Design.",
+    tech: ["Figma", "Adobe Creative Suite", "Framer", "Miro"],
   },
   "machine-learning": {
-    title: "Data Preprocessing & Machine Learning",
-    category: "Data Intelligence",
+    title: "Data & Machine Learning",
     icon: Network,
     color: "text-emerald-500",
     bg: "bg-emerald-500/10",
+    borderColor: "border-emerald-200 dark:border-emerald-900",
     description:
-      "Transforming raw, complex data into actionable intelligence. We specialize in structuring massive compressed datasets, pipeline cleaning, and optimizing neural networks.",
+      "Transforming raw, complex data into actionable intelligence. We handle large compressed datasets, pipeline cleaning, and neural network optimization.",
     features: [
-      "Large Dataset Cleaning & Preprocessing",
-      "Neural Network Architecture & Training",
-      "Python & Google Colab Pipeline Optimization",
-      "Predictive Modeling & Statistical Analysis",
-      "Model Evaluation & Deployment Readiness",
+      "Massive Dataset Preprocessing",
+      "Neural Network Architecture",
+      "Predictive Modeling",
+      "Natural Language Processing (NLP)",
+      "Model Training & Validation",
+      "API Deployment for Models",
     ],
-    whatsappText:
-      "Hi%20Syntax%20Studio,%20I'm%20interested%20in%20Machine%20Learning%20Services.",
+    tech: [
+      "Python",
+      "TensorFlow",
+      "Pandas",
+      "NumPy",
+      "Scikit-Learn",
+      "Google Colab",
+    ],
   },
   "cloud-devops": {
-    title: "Cloud Infrastructure & DevOps",
-    category: "Infrastructure",
+    title: "Cloud & DevOps",
     icon: Cloud,
     color: "text-amber-500",
     bg: "bg-amber-500/10",
+    borderColor: "border-amber-200 dark:border-amber-900",
     description:
-      "Reliable, secure, and scalable cloud architectures. We set up automated CI/CD pipelines, containerized environments, and serverless hosting solutions to ensure 99.9% uptime.",
+      "Secure cloud deployments, containerization, and automated CI/CD pipelines to ensure your applications scale effortlessly.",
     features: [
-      "AWS & Cloud Server Deployment",
-      "Docker Containerization & Orchestration",
-      "Automated CI/CD Pipelines",
-      "Database Backup & Security Hardening",
-      "Performance Monitoring & Scaling",
+      "AWS & GCP Infrastructure",
+      "Docker Containerization",
+      "CI/CD Pipeline Automation",
+      "Load Balancing & Auto-Scaling",
+      "Database Backup Protocols",
+      "Uptime Monitoring & Alerts",
     ],
-    whatsappText:
-      "Hi%20Syntax%20Studio,%20I'm%20interested%20in%20Cloud%20and%20DevOps%20Services.",
+    tech: ["AWS", "Docker", "GitHub Actions", "Nginx", "Linux", "Vercel"],
   },
   "internal-tools": {
-    title: "Corporate Internal Enterprise Tools",
-    category: "Enterprise Solutions",
+    title: "Corporate Internal Tools",
     icon: LayoutDashboard,
     color: "text-purple-500",
     bg: "bg-purple-500/10",
+    borderColor: "border-purple-200 dark:border-purple-900",
     description:
-      "Replace chaotic spreadsheet workflows with secure, centralized internal apps. We build bespoke attendance trackers, automated report exporters, and client data sheets.",
+      "Replace chaotic spreadsheet workflows with secure, centralized internal apps. We build bespoke attendance trackers, admin panels, and automated report exporters.",
     features: [
-      "Automated Excel Data Exporting",
-      "Custom Attendance & Time Tracking Systems",
-      "Secure Role-Based Admin Dashboards",
-      "Internal Workflow Automation",
-      "Seamless Integration with Existing Databases",
+      "Role-Based Access Control (RBAC)",
+      "Secure Admin Dashboards",
+      "Automated Excel/PDF Generation",
+      "Custom Workflow Logic",
+      "Data Visualization & Charts",
+      "Legacy System API Bridges",
     ],
-    whatsappText:
-      "Hi%20Syntax%20Studio,%20I'm%20interested%20in%20Internal%20Enterprise%20Tools.",
+    tech: ["Next.js", "Node.js", "ExcelJS", "Recharts", "PostgreSQL"],
   },
 };
 
 interface PageProps {
-  params: Promise<{
-    slug: string;
-  }>;
+  params: Promise<{ slug: string }>;
 }
 
-export default function ServiceDetailPage({ params }: PageProps) {
+export default function ServiceSlugPage({ params }: PageProps) {
   const resolvedParams = use(params);
   const service = servicesData[resolvedParams.slug];
 
   const fadeUp = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+  };
+  const staggerContainer = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
   };
 
   if (!service) {
@@ -167,7 +213,7 @@ export default function ServiceDetailPage({ params }: PageProps) {
           href="/services"
           className="inline-block px-6 py-3 bg-blue-600 text-white rounded-xl font-medium"
         >
-          Back to Services
+          View All Services
         </Link>
       </main>
     );
@@ -176,8 +222,7 @@ export default function ServiceDetailPage({ params }: PageProps) {
   const IconComponent = service.icon;
 
   return (
-    <main className="min-h-screen px-6 md:px-12 py-16 md:py-24 max-w-7xl mx-auto overflow-hidden">
-      {/* Back Link */}
+    <main className="min-h-screen px-6 md:px-12 pt-6 md:pt-10 pb-16 md:pb-24 max-w-7xl mx-auto overflow-hidden">
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -187,102 +232,111 @@ export default function ServiceDetailPage({ params }: PageProps) {
           href="/services"
           className="inline-flex items-center gap-2 text-sm font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors"
         >
-          <ArrowLeft size={16} /> Back to All Services
+          <ArrowLeft size={16} /> Back to Services
         </Link>
       </motion.div>
 
-      {/* Service Header */}
       <motion.div
         initial="hidden"
         animate="visible"
         variants={fadeUp}
         className="space-y-6 max-w-4xl mb-16"
       >
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-900 text-xs font-medium text-blue-600 dark:text-blue-400">
-          <span>{service.category}</span>
+        <div
+          className={`inline-flex items-center gap-2 px-3 py-1 rounded-full ${service.bg} border ${service.borderColor} text-xs font-medium ${service.color}`}
+        >
+          <span>SynthetixStudio Expertise</span>
         </div>
 
-        <div className="flex items-center gap-6">
+        <div className="flex flex-col md:flex-row md:items-center gap-6">
           <div
-            className={`w-16 h-16 ${service.bg} ${service.color} flex items-center justify-center rounded-2xl shrink-0`}
+            className={`w-16 h-16 ${service.bg} ${service.color} flex items-center justify-center rounded-2xl shrink-0 border ${service.borderColor}`}
           >
             <IconComponent size={32} strokeWidth={2} />
           </div>
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-zinc-900 dark:text-white">
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-zinc-900 dark:text-white">
             {service.title}
           </h1>
         </div>
 
-        <p className="text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed pt-4">
+        <p className="text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed pt-2">
           {service.description}
         </p>
       </motion.div>
 
-      {/* Two-Column Details Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
-        {/* Left: Key Features & Deliverables */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-start mb-24">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="md:col-span-2 bg-zinc-50/50 dark:bg-zinc-900/20 p-8 md:p-12 rounded-3xl border border-zinc-200 dark:border-zinc-800 space-y-6 shadow-sm"
+          initial="hidden"
+          animate="visible"
+          variants={staggerContainer}
+          className="md:col-span-2 space-y-8"
         >
-          <h3 className="text-2xl font-bold text-zinc-900 dark:text-white">
-            Core Deliverables & Features
-          </h3>
-          <div className="grid grid-cols-1 gap-4 pt-2">
-            {service.features.map((feature, idx) => (
-              <div
+          <h2 className="text-2xl font-bold text-zinc-900 dark:text-white border-b border-zinc-200 dark:border-zinc-800 pb-4">
+            What We Deliver
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {service.features.map((feature: string, idx: number) => (
+              <motion.div
+                variants={fadeUp}
                 key={idx}
-                className="flex items-start gap-3 p-4 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 shadow-sm"
+                className="flex items-start gap-3"
               >
                 <CheckCircle2
                   size={20}
-                  className="text-emerald-500 shrink-0 mt-0.5"
+                  className={`${service.color} shrink-0 mt-0.5`}
                 />
-                <span className="text-zinc-800 dark:text-zinc-200 font-medium text-sm md:text-base">
+                <span className="text-zinc-700 dark:text-zinc-300 font-medium">
                   {feature}
                 </span>
-              </div>
+              </motion.div>
             ))}
           </div>
         </motion.div>
 
-        {/* Right: WhatsApp CTA Box */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-zinc-50/50 dark:bg-zinc-900/20 p-8 rounded-3xl border border-zinc-200 dark:border-zinc-800 space-y-6 sticky top-28 shadow-sm"
+          className="bg-zinc-50/50 dark:bg-zinc-900/20 p-8 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm"
         >
-          <div>
-            <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
-              Ready to start?
-            </span>
-            <h4 className="text-xl font-bold text-zinc-900 dark:text-white mt-1">
-              Discuss This Project
-            </h4>
+          <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-6">
+            Core Technologies
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {service.tech.map((tech: string, i: number) => (
+              <span
+                key={i}
+                className="px-3 py-1.5 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 text-sm font-medium rounded-lg shadow-sm"
+              >
+                {tech}
+              </span>
+            ))}
           </div>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Connect directly with us on WhatsApp to discuss your exact project
-            scope, timeline, and requirements.
-          </p>
-          <a
-            href={`https://wa.me/917501420460?text=${service.whatsappText}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-medium py-4 rounded-xl transition-colors shadow-sm text-sm"
-          >
-            <MessageCircle size={18} /> Chat on WhatsApp
-          </a>
-          <Link
-            href="/contact"
-            className="w-full flex items-center justify-center gap-2 bg-zinc-900 dark:bg-white text-white dark:text-black font-medium py-3 rounded-xl hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors text-sm shadow-sm"
-          >
-            Send Formal Enquiry
-          </Link>
         </motion.div>
       </div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5 }}
+        className="bg-gradient-to-r from-zinc-900 to-black dark:from-zinc-100 dark:to-white rounded-3xl p-8 md:p-12 text-white dark:text-black flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl"
+      >
+        <div className="space-y-3 text-center md:text-left">
+          <h3 className="text-3xl font-bold">Ready to build this?</h3>
+          <p className="text-zinc-400 dark:text-zinc-600 max-w-xl text-sm md:text-base">
+            Let's discuss your requirements for {service.title} and map out a
+            custom project roadmap.
+          </p>
+        </div>
+        <a
+          href={`https://wa.me/917501420460?text=Hi%20SynthetixStudio,%20I'm%20interested%20in%20your%20${encodeURIComponent(service.title)}%20services.`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-medium px-8 py-4 rounded-2xl transition-colors shadow-lg shrink-0"
+        >
+          <WhatsAppIcon size={18} /> Chat on WhatsApp
+        </a>
+      </motion.div>
     </main>
   );
 }
