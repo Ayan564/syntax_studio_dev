@@ -35,71 +35,67 @@ The official website for **SynthetixStudio**, a software engineering and UI/UX d
 
 ### 1. Clone the repository
 
-\`\`\`bash
-git clone https://github.com/yourusername/synthetix-studio.git
+```bash
+git clone [https://github.com/yourusername/synthetix-studio.git](https://github.com/yourusername/synthetix-studio.git)
 cd synthetix-studio
-\`\`\`
+```
 
 ### 2. Install dependencies
 
-\`\`\`bash
+```bash
 npm install
-
 # or
-
 yarn install
-
 # or
-
 pnpm install
-\`\`\`
+```
 
 ### 3. Setup Environment Variables
 
 Create a `.env.local` file in the root directory and add your Web3Forms Access Key to enable the contact page functionality:
-\`\`\`env
+
+```env
 NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=your_web3forms_access_key_here
-\`\`\`
+```
 
 ### 4. Run the development server
 
-\`\`\`bash
+```bash
 npm run dev
-
 # or
-
 yarn dev
-\`\`\`
+```
+
 Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
 ## 📂 Project Structure
 
-\`\`\`text
+```text
 ├── app/
-│ ├── about/ # About page & founder story
-│ ├── contact/ # Contact form (Web3Forms integrated)
-│ ├── faq/ # Accordion FAQ section
-│ ├── portfolio/ # Portfolio grid overview
-│ │ └── [slug]/ # Dynamic case study generator
-│ ├── pricing/ # Interactive budget calculator
-│ ├── services/ # Services grid overview
-│ │ └── [slug]/ # Dynamic service detail generator
-│ ├── globals.css # Global Tailwind layers
-│ ├── layout.tsx # Root layout, metadata & providers
-│ └── page.tsx # Main hero & landing page
+│   ├── about/              # About page & founder story
+│   ├── contact/            # Contact form (Web3Forms integrated)
+│   ├── faq/                # Accordion FAQ section
+│   ├── portfolio/          # Portfolio grid overview
+│   │   └── [slug]/         # Dynamic case study generator
+│   ├── pricing/            # Interactive budget calculator
+│   ├── services/           # Services grid overview
+│   │   └── [slug]/         # Dynamic service detail generator
+│   ├── globals.css         # Global Tailwind layers
+│   ├── layout.tsx          # Root layout, metadata & providers
+│   └── page.tsx            # Main hero & landing page
 ├── components/
-│ ├── footer.tsx # Global footer
-│ ├── navbar.tsx # Responsive navigation & dropdowns
-│ ├── theme-provider.tsx # Dark mode context provider
-│ ├── theme-toggle.tsx # Dark/Light mode switch
-│ ├── whatsapp-button.tsx # Global floating CTA
-│ └── whatsapp-icon.tsx # Custom SVG asset
+│   ├── footer.tsx          # Global footer
+│   ├── navbar.tsx          # Responsive navigation & dropdowns
+│   ├── theme-provider.tsx  # Dark mode context provider
+│   ├── theme-toggle.tsx    # Dark/Light mode switch
+│   ├── whatsapp-button.tsx # Global floating CTA
+│   └── whatsapp-icon.tsx   # Custom SVG asset
 ├── public/
-│ ├── logo.svg # Primary brand mark & Favicon
-│ └── myimage.png # Founder portrait
-├── tailwind.config.ts # Tailwind theme configuration
-└── package.json # Project dependencies
-\`\`\`
+│   ├── logo.svg            # Primary brand mark & Favicon
+│   └── myimage.png         # Founder portrait
+├── tailwind.config.ts      # Tailwind theme configuration
+└── package.json            # Project dependencies
+```
 
 ## 🌐 Deployment
 
