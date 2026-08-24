@@ -9,6 +9,7 @@ import {
   Receipt,
   Plus,
   Check,
+  Handshake,
 } from "lucide-react";
 import { WhatsAppIcon } from "../../components/whatsapp-icon";
 
@@ -164,11 +165,12 @@ export default function PricingPage() {
 
   return (
     <main className="min-h-screen px-6 md:px-12 pt-6 md:pt-10 pb-16 md:pb-24 max-w-7xl mx-auto overflow-hidden">
+      {/* Page Header */}
       <motion.div
         initial="hidden"
         animate="visible"
         variants={fadeUp}
-        className="mb-16 text-center max-w-3xl mx-auto"
+        className="mb-12 text-center max-w-3xl mx-auto"
       >
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900 text-xs font-medium text-emerald-600 dark:text-emerald-400 mb-4">
           <Calculator size={14} />
@@ -183,14 +185,46 @@ export default function PricingPage() {
         </p>
       </motion.div>
 
-      <div className="flex flex-col lg:flex-row gap-12 mb-32 items-start relative">
+      {/* Empathy & Negotiation Highlight Banner */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+        className="max-w-5xl mx-auto mb-16 p-[1px] rounded-3xl bg-gradient-to-r from-blue-500/40 via-emerald-500/40 to-purple-500/40 shadow-xl"
+      >
+        <div className="bg-white dark:bg-zinc-950 rounded-[23px] p-8 md:p-10 text-center relative overflow-hidden">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-32 bg-emerald-500/10 blur-[50px] pointer-events-none"></div>
+
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mb-5 border border-emerald-100 dark:border-emerald-900/50">
+            <Handshake size={28} strokeWidth={2} />
+          </div>
+
+          <h3 className="text-2xl md:text-3xl font-bold text-zinc-900 dark:text-white mb-3">
+            A Partnership, Not Just a Transaction.
+          </h3>
+          <p className="text-zinc-600 dark:text-zinc-400 text-base md:text-lg leading-relaxed max-w-3xl mx-auto">
+            We understand that every business is at a unique stage of growth.
+            While the calculator below provides a transparent baseline,{" "}
+            <span className="font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/40 px-2 py-0.5 rounded-md mx-1 border border-emerald-200/50 dark:border-emerald-800/50">
+              all of our pricing is flexible and highly negotiable.
+            </span>{" "}
+            We are deeply committed to gracefully tailoring our solutions to
+            align with both your engineering needs and your specific budgetary
+            realities. Let's talk.
+          </p>
+        </div>
+      </motion.div>
+
+      {/* Interactive Calculator Section */}
+      <div className="flex flex-col lg:flex-row gap-12 mb-20 items-start relative">
         <div className="w-full lg:w-2/3 space-y-12">
           {calculatorCategories.map((category, catIdx) => (
             <motion.div
               key={category.id}
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: catIdx * 0.1 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
             >
               <div className="mb-4">
                 <h3 className="text-2xl font-bold text-zinc-900 dark:text-white">
@@ -238,6 +272,7 @@ export default function PricingPage() {
           ))}
         </div>
 
+        {/* Sticky Sidebar Receipt */}
         <div className="w-full lg:w-1/3 sticky top-28">
           <div className="bg-zinc-50/50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 md:p-8 shadow-xl">
             <div className="flex items-center gap-3 mb-6 pb-6 border-b border-zinc-200 dark:border-zinc-800">
@@ -282,11 +317,6 @@ export default function PricingPage() {
                   {formatINR(totalPrice)}
                 </span>
               </div>
-              <p className="text-[10px] text-zinc-500 mt-2 leading-tight">
-                *This is an automated estimate. Final pricing may vary slightly
-                based on specific technical constraints discussed during the
-                consultation.
-              </p>
             </div>
             <a
               href={generateWhatsAppLink()}
@@ -303,6 +333,7 @@ export default function PricingPage() {
         </div>
       </div>
 
+      {/* Standard Packages Section */}
       <div className="max-w-7xl mx-auto border-t border-zinc-200 dark:border-zinc-800 pt-20">
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
           <h2 className="text-3xl font-bold text-zinc-900 dark:text-white">
