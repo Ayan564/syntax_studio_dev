@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "SynthetixStudio builds scalable web applications, intelligent systems, and modern software solutions.",
   icons: {
-    icon: "/logo.svg", // This sets your browser tab icon
+    icon: "/icon.png", // This sets your browser tab icon
   },
 };
 
