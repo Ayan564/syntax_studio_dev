@@ -13,9 +13,6 @@ export const metadata: Metadata = {
   title: "SynthetixStudio | Premium Software Engineering",
   description:
     "SynthetixStudio builds scalable web applications, intelligent systems, and modern software solutions.",
-  icons: {
-    icon: "/icon.png", // This sets your browser tab icon
-  },
 };
 
 export default function RootLayout({

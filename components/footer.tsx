@@ -1,175 +1,145 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, MapPin, ArrowRight } from "lucide-react";
-import { WhatsAppIcon } from "./whatsapp-icon";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/50 pt-16 pb-8 md:pt-24 md:pb-12 mt-12">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          <div className="space-y-6 lg:col-span-1">
-            {/* BRAND LOGO & TEXT IN FOOTER */}
-            <Link
-              href="/"
-              className="text-2xl font-bold tracking-tighter flex items-center gap-3 group"
-            >
-              <div className="relative w-8 h-8 group-hover:scale-110 transition-transform duration-300">
-                <Image
-                  src="/logo.svg"
-                  alt="SynthetixStudio Logo"
-                  fill
-                  className="object-contain"
-                />
-              </div>
-              <div className="flex items-center gap-1">
-                <span>Synthetix</span>
-                <span className="bg-black dark:bg-white text-white dark:text-black px-2 py-1 rounded-md text-lg transition-colors">
-                  Studio
-                </span>
-              </div>
+    <footer className="border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-6 md:px-12 py-12 md:py-16 mt-auto">
+      <div className="max-w-7xl mx-auto">
+        {/* Top Section */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+          {/* Brand Info */}
+          <div className="md:col-span-1">
+            <Link href="/" className="flex items-center gap-3 mb-5">
+              <Image
+                src="/logo.svg"
+                alt="SynthetixStudio Logo"
+                width={32}
+                height={32}
+                className="w-8 h-8"
+                unoptimized
+              />
+              <span className="font-bold text-xl tracking-tight text-zinc-900 dark:text-white">
+                SynthetixStudio
+              </span>
             </Link>
-
-            <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed pr-4">
-              Architecting scalable software, custom machine learning pipelines,
-              and intelligent enterprise systems for forward-thinking
-              organizations.
+            <p className="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed max-w-sm mb-6">
+              Engineered for Scale. Designed for Impact. A premium software
+              engineering and UI/UX design agency delivering high-performance
+              digital infrastructure globally.
             </p>
           </div>
 
-          <div className="space-y-6">
-            <h4 className="text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-wider">
-              Company
+          {/* Navigation Links */}
+          <div>
+            <h4 className="font-semibold text-zinc-900 dark:text-white mb-5">
+              Navigation
             </h4>
-            <ul className="space-y-4">
+            <ul className="space-y-3 text-sm text-zinc-500 dark:text-zinc-400">
               <li>
                 <Link
                   href="/"
-                  className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                  className="hover:text-emerald-500 transition-colors"
                 >
                   Home
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/about"
-                  className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                  href="/pricing"
+                  className="hover:text-emerald-500 transition-colors"
                 >
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/portfolio"
-                  className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                >
-                  Selected Work
+                  Pricing & Calculator
                 </Link>
               </li>
               <li>
                 <Link
                   href="/contact"
-                  className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                  className="hover:text-emerald-500 transition-colors"
                 >
-                  Contact & Enquiries
+                  Contact Us
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div className="space-y-6">
-            <h4 className="text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-wider">
-              Capabilities
+          {/* Connect Links */}
+          <div>
+            <h4 className="font-semibold text-zinc-900 dark:text-white mb-5">
+              Connect
             </h4>
-            <ul className="space-y-4">
+            <ul className="space-y-3 text-sm text-zinc-500 dark:text-zinc-400">
               <li>
-                <Link
-                  href="/services/web-development"
-                  className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                >
-                  Web Engineering
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/machine-learning"
-                  className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                >
-                  Data & ML Pipelines
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/mobile-apps"
-                  className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                >
-                  Mobile Applications
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/cloud-devops"
-                  className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                >
-                  Cloud & DevOps
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/internal-tools"
-                  className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                >
-                  Enterprise Tools
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="space-y-6">
-            <h4 className="text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-wider">
-              Get in Touch
-            </h4>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3">
-                <Mail size={18} className="text-zinc-400 mt-0.5 shrink-0" />
-                <span className="text-sm text-zinc-600 dark:text-zinc-400">
-                  synthetixstudiodev@gmail.com
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <MapPin size={18} className="text-zinc-400 mt-0.5 shrink-0" />
-                <span className="text-sm text-zinc-600 dark:text-zinc-400">
-                  Kolkata, India (Delivering Globally)
-                </span>
-              </li>
-              <li className="pt-2">
                 <a
-                  href="https://wa.me/917501420460?text=Hi%20SynthetixStudio,%20I'd%20like%20to%20discuss%20a%20project."
+                  href="https://www.linkedin.com/company/synthetix-studio-dev/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-emerald-600 dark:text-emerald-400 hover:underline"
+                  className="hover:text-emerald-500 transition-colors"
                 >
-                  <WhatsAppIcon size={16} /> Chat on WhatsApp{" "}
-                  <ArrowRight size={14} />
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://wa.me/917501420460"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-emerald-500 transition-colors"
+                >
+                  WhatsApp
+                </a>
+              </li>
+              <li>
+                <a
+                  href="mailto:info@synthetixstudiodev.com"
+                  className="hover:text-emerald-500 transition-colors"
+                >
+                  Email Us
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-zinc-200 dark:border-zinc-800 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-zinc-500 dark:text-zinc-500">
-            © {currentYear} SynthetixStudio. All rights reserved.
-          </p>
-          <div className="flex gap-6 text-xs text-zinc-500 dark:text-zinc-500">
-            <span className="hover:text-zinc-900 dark:hover:text-white cursor-pointer transition-colors">
+        {/* Bottom Section - Legal & MSME Branding */}
+        <div className="pt-8 border-t border-zinc-200 dark:border-zinc-800 flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+          <div className="text-sm text-zinc-500 dark:text-zinc-400">
+            <p>&copy; {currentYear} SynthetixStudio. All rights reserved.</p>
+            <p className="mt-1.5">
+              SynthetixStudio is a brand of{" "}
+              <span className="font-semibold text-zinc-700 dark:text-zinc-300">
+                Runtime Technologies
+              </span>{" "}
+              (An MSME Registered Enterprise).
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4 text-sm font-medium text-zinc-500 dark:text-zinc-400">
+            <a
+              href="mailto:info@synthetixstudiodev.com"
+              className="hover:text-emerald-500 transition-colors"
+            >
+              info@synthetixstudiodev.com
+            </a>
+            <span className="hidden md:inline text-zinc-300 dark:text-zinc-700">
+              |
+            </span>
+            <Link
+              href="/privacy"
+              className="hover:text-zinc-900 dark:hover:text-white transition-colors"
+            >
               Privacy Policy
+            </Link>
+            <span className="hidden md:inline text-zinc-300 dark:text-zinc-700">
+              |
             </span>
-            <span className="hover:text-zinc-900 dark:hover:text-white cursor-pointer transition-colors">
-              Terms of Service
-            </span>
+            <Link
+              href="/terms"
+              className="hover:text-zinc-900 dark:hover:text-white transition-colors"
+            >
+              Terms of Use
+            </Link>
           </div>
         </div>
       </div>
