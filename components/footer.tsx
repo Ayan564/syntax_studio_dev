@@ -13,7 +13,7 @@ export function Footer() {
           <div className="md:col-span-1">
             <Link href="/" className="flex items-center gap-3 mb-5">
               <Image
-                src="/logo.svg"
+                src="/icon.png"
                 alt="SynthetixStudio Logo"
                 width={32}
                 height={32}
@@ -106,13 +106,7 @@ export function Footer() {
         <div className="pt-8 border-t border-zinc-200 dark:border-zinc-800 flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
           <div className="text-sm text-zinc-500 dark:text-zinc-400">
             <p>&copy; {currentYear} SynthetixStudio. All rights reserved.</p>
-            <p className="mt-1.5">
-              SynthetixStudio is a brand of{" "}
-              <span className="font-semibold text-zinc-700 dark:text-zinc-300">
-                Runtime Technologies
-              </span>{" "}
-              (An MSME Registered Enterprise).
-            </p>
+            <p className="mt-1.5">An MSME Registered Enterprise.</p>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4 text-sm font-medium text-zinc-500 dark:text-zinc-400">

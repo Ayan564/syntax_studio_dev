@@ -97,7 +97,6 @@ const itemVariants = {
 
 export default function AboutPage() {
   return (
-    /* FIXED GAP: Reduced padding to pt-10 md:pt-12 to pull everything closer to the navbar */
     <main className="min-h-screen px-6 md:px-12 pt-10 md:pt-12 pb-24 max-w-7xl mx-auto">
       {/* Hero Section */}
       <div className="max-w-3xl mb-20">
@@ -121,16 +120,13 @@ export default function AboutPage() {
             <strong className="text-zinc-900 dark:text-zinc-200">
               SynthetixStudio
             </strong>{" "}
-            is a premium software engineering brand wholly owned and operated by{" "}
-            <strong className="text-zinc-900 dark:text-zinc-200">
-              Runtime Technologies
-            </strong>
-            . We are a legally compliant, MSME-authorized agency operating out
-            of India, specializing in custom web applications, enterprise
-            software, and world-class UI/UX design.
+            is a premium software engineering agency. We are a legally
+            compliant, MSME-authorized enterprise operating out of India,
+            specializing in custom web applications, enterprise software, and
+            world-class UI/UX design.
           </p>
 
-          {/* NEW: Official MSME Logo Display */}
+          {/* Official MSME Logo Display */}
           <div className="pt-6 border-t border-zinc-200 dark:border-zinc-800 flex items-center gap-4">
             <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
               Government Authorized
